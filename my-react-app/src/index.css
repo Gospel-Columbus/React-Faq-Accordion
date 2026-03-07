@@ -1,0 +1,135 @@
+*{
+  
+  box-sizing: border-box;
+}
+
+:root {
+  --purple-color: #ad28eb;
+  --light-pink: hsl(275, 100%, 97%);
+  --grayish-purple: hsl(292, 16%, 49%);
+  --dark-purple: hsl(292, 42%, 14%);
+}
+
+
+
+html {
+    font-size: 16px;
+    font-family: "Work Sans", sans-serif;
+    background: url(assets/background-pattern-desktop.svg) var(--light-pink) no-repeat;
+    background-size: 100%;
+}
+
+
+/* Style the card */
+.card {
+    display: block;
+    margin: 160px auto;
+    background-color: #fff;
+    border-radius: 10px;
+    max-width: 500px;
+    padding: 15px 20px 0;
+}
+
+
+
+.card .title {
+    display: flex;
+    flex-direction: row;
+    color: var(--dark-purple);
+    margin: 15px 0;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.card .title img {
+    margin-right: 10px;
+}
+
+
+/* Style the button are used to open and close the accordion panel */
+
+.card .main-content .faqs-btn {
+    display:flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.card .main-content .faqs-btn button {
+    color: var(--dark-purple);
+    border: none;
+    outline: none;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: left;
+    font-size: 16px;
+    transition: 0.5s;
+}
+
+/* Change colour of buttons on hover */
+.card .main-content .faqs-btn button:hover {
+    color: var(--purple-color);
+}
+
+.accordion:hover {
+  color: var(--purple-color);
+}
+
+/* Panel animation */
+.panel {
+  color: var(--grayish-purple);
+  font-weight: 400;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  border-bottom: 1px solid var(--light-pink);
+  margin: 15px 0;
+}
+
+.panel p {
+  padding: 15px 0;
+  line-height: 1.5;
+}
+
+.panel.active {
+  max-height: 200px; /* enough space for content */
+}
+
+/* Icons */
+.plus-icon,
+.minus-icon {
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.minus-icon {
+  display: none;
+}
+
+.minus-icon.active {
+  display: block;
+}
+
+.plus-icon.active {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 375px) {
+  body {
+    background: url("./assets/background-pattern-mobile.svg")
+      no-repeat top center;
+    background-size: 100%;
+    padding: 0 20px;
+  }
+
+  .title h1 {
+    font-size: 24px;
+  }
+
+  .accordion {
+    font-size: 14px;
+  }
+}
